@@ -154,7 +154,7 @@ $('#bar')?.addEventListener('pointerdown',e=>{$('#bar').setPointerCapture(e.poin
 $('#bar')?.addEventListener('pointermove',e=>{if(!$('#bar').hasPointerCapture(e.pointerId))return;const r=stage.getBoundingClientRect();st.cut=clamp((e.clientX-r.left)/r.width,.02,.98);bar()});
 $('#bar')?.addEventListener('keydown',e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){e.preventDefault();st.cut=clamp(st.cut+d,.02,.98);bar()}});
 
-const PIECES=[['mask','Mask','From a 2 minute phone video'],['fish','Fish','From a 6 minute phone video'],['whale','Whales','From two phone videos'],['bird','Bird','From 28 phone photos']];
+const PIECES=[['mask','Mask','From a 2 minute phone video'],['fish','Fish','From a 6 minute phone video']];
 function setView(){const v=meta[st.piece].view;st.yaw=v.yaw;st.pit=v.pit;st.dist=v.dist;st.tx=0;st.ty=v.ty;st.tz=0;moved()}
 async function pick(k){document.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===k));if(!models[k]){try{await fetchAll([k])}catch(x){msg('That piece did not load: '+x.message);return}}st.piece=k;setView()}
 $('#spin').addEventListener('click',()=>{st.spin=!st.spin;$('#spin').setAttribute('aria-pressed',st.spin)});
